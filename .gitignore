@@ -29,3 +29,7 @@ project_structure.txt
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
+
+.vercel
+.env*
