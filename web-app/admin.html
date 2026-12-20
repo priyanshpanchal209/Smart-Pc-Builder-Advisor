@@ -1,0 +1,948 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>BuildWise – Smart PC Build Advisor & Virtual Assembly Guide | Admin Control</title>
+  <meta name="description" content="BuildWise Admin Control Panel: Hardware Catalog Management, Compatibility Rules Engine, and Role-Based User Management.">
+  
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+  <meta http-equiv="Pragma" content="no-cache">
+  <meta http-equiv="Expires" content="0">
+
+  <!-- Typography: Plus Jakarta Sans for Headings/KPIs, Inter for Body -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+  
+  <!-- Main Admin Stylesheet -->
+  <link rel="stylesheet" href="css/admin.css?v=20261026_v8">
+
+  <!-- Chart.js: Local Offline Library with CDN Fallback -->
+  <script src="js/lib/chart.min.js"></script>
+
+  <!-- Critical Inline Styles: Ensures 100% Consistent Green & White Theme Without Monospace Mix -->
+  <style>
+    :root {
+      --bg-main: #F3FAF6 !important;
+      --bg-dashboard: #F3FAF6 !important;
+      --card-bg: #FFFFFF !important;
+      --border-card: #D6EADF !important;
+      --radius-card: 16px !important;
+      --primary: #0B7A4B !important;
+      --primary-hover: #085E3A !important;
+      --primary-light: #D8F3E4 !important;
+      --mint-green: #D8F3E4 !important;
+      --mint-border: #D6EADF !important;
+      --dark-green: #085E3A !important;
+      --text-main: #10291D !important;
+      --text-secondary: #3D5A4C !important;
+    }
+    body {
+      background-color: #F3FAF6 !important;
+      color: #10291D !important;
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif !important;
+    }
+    .kpi-value {
+      font-family: 'Plus Jakarta Sans', sans-serif !important;
+      font-weight: 800 !important;
+    }
+    .admin-kpi-card, .admin-card-panel, .admin-chart-card, .rule-card, .rbac-banner-card, .test-rule-panel {
+      border-radius: 16px !important;
+      border: 1px solid #D6EADF !important;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="admin-app-wrapper">
+    
+    <!-- ===================================================================
+         1. FIXED ADMIN SIDEBAR (Clean White with Mint Highlights)
+         =================================================================== -->
+    <aside class="admin-sidebar">
+      <div class="admin-sidebar-header">
+        <div class="admin-logo-icon">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+            <rect x="2" y="3" width="20" height="14" rx="2.5" ry="2.5"/>
+            <line x1="8" y1="21" x2="16" y2="21"/>
+            <line x1="12" y1="17" x2="12" y2="21"/>
+          </svg>
+        </div>
+        <div class="admin-logo-text">
+          <span class="admin-logo-title">BuildWise</span>
+          <span class="admin-badge">Admin Control</span>
+        </div>
+      </div>
+
+      <nav class="admin-nav">
+        <div class="admin-nav-section-title">Management</div>
+        <ul class="admin-nav-list">
+          <li>
+            <button class="admin-nav-btn active" data-tab="overview">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/></svg>
+              <span>Overview & KPIs</span>
+            </button>
+          </li>
+          <li>
+            <button class="admin-nav-btn" data-tab="inventory">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
+              <span>Hardware Inventory</span>
+            </button>
+          </li>
+          <li>
+            <button class="admin-nav-btn" data-tab="rules">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              <span>Compatibility Rules</span>
+            </button>
+          </li>
+          <li>
+            <button class="admin-nav-btn" data-tab="builds">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+              <span>Saved User Builds</span>
+            </button>
+          </li>
+          <li>
+            <button class="admin-nav-btn" data-tab="users">
+              <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M17 21v-2a4 4 0 0 0-4-4H5a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+              <span>User Management</span>
+            </button>
+          </li>
+        </ul>
+
+
+      </nav>
+
+      <div class="admin-sidebar-footer">
+        <a href="dashboard.html" class="btn-back-client">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="19" y1="12" x2="5" y2="12"/><polyline points="12 19 5 12 12 5"/></svg>
+          <span>Return to Dashboard</span>
+        </a>
+        <div class="admin-status-indicator">
+          <span>Logged in as <strong>SI Admin</strong></span>
+          <span style="color:var(--primary); font-weight:700;"><span class="online-dot"></span> Online</span>
+        </div>
+      </div>
+    </aside>
+
+
+    <!-- ===================================================================
+         2. ADMIN MAIN CONTENT AREA
+         =================================================================== -->
+    <main class="admin-main">
+      
+      <!-- Top Bar -->
+      <div class="admin-topbar">
+        <div class="admin-topbar-left">
+          <h1 class="admin-page-title" id="admin-header-title">Dashboard Overview & Analytics</h1>
+          <span class="admin-status-pill">
+            <span style="font-size:0.65rem;">●</span> Hardware Engine v2.4 Live
+          </span>
+        </div>
+
+        <div class="admin-topbar-right">
+          <button class="btn-add-primary" id="admin-topbar-action-btn" onclick="window.AdminApp.handleTopbarAction()">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+            <span id="admin-topbar-btn-text">Add Component</span>
+          </button>
+        </div>
+      </div>
+
+      <!-- 4 KPI Summary Cards (Minimalist & Clean matching Image 1) -->
+      <div class="admin-kpi-grid">
+        <div class="kpi-minimal-card">
+          <div class="kpi-minimal-title">TOTAL HARDWARE PARTS</div>
+          <div class="kpi-minimal-val" id="kpi-total-parts">33</div>
+          <div class="kpi-minimal-trend">✓ 8 categories active</div>
+        </div>
+
+        <div class="kpi-minimal-card">
+          <div class="kpi-minimal-title">USER CONFIGS BUILT</div>
+          <div class="kpi-minimal-val" id="kpi-active-builds">16</div>
+          <div class="kpi-minimal-trend">↑ +4 new today</div>
+        </div>
+
+        <div class="kpi-minimal-card">
+          <div class="kpi-minimal-title">COMPATIBILITY RULES</div>
+          <div class="kpi-minimal-val" id="kpi-rules-active">5 Active</div>
+          <div class="kpi-minimal-trend">✓ Strict enforcement</div>
+        </div>
+
+        <div class="kpi-minimal-card">
+          <div class="kpi-minimal-title">CATALOG ASSET VALUE</div>
+          <div class="kpi-minimal-val" id="kpi-catalog-val">₹9,25,404</div>
+          <div class="kpi-minimal-trend">Indian Rupee (₹)</div>
+        </div>
+      </div>
+
+
+      <!-- =================================================================
+           TAB 1: OVERVIEW PANE
+           ================================================================= -->
+      <div class="admin-tab-pane active" id="tab-pane-overview">
+        
+        <!-- 2-Column Main Layout Grid matching Image 1 -->
+        <div class="overview-main-grid">
+          
+          <!-- Left Column (Charts + Recent Builds Table) -->
+          <div class="overview-left-col">
+            
+            <!-- Upper Row: Builds per day & Builds by purpose -->
+            <div class="overview-charts-duo">
+              
+              <!-- Card: Builds per day -->
+              <div class="admin-card-panel" style="margin-bottom:0; padding:1.25rem 1.4rem;">
+                <div style="margin-bottom:0.75rem;">
+                  <div style="font-size:1rem; font-weight:800; color:#10291D;">Builds per day</div>
+                  <div style="font-size:0.74rem; color:#64748B; margin-top:1px;">Last 14 days</div>
+                </div>
+                <div style="height:150px; position:relative;">
+                  <canvas id="chart-daily-builds"></canvas>
+                </div>
+              </div>
+
+              <!-- Card: Builds by purpose -->
+              <div class="admin-card-panel" style="margin-bottom:0; padding:1.25rem 1.4rem;">
+                <div style="margin-bottom:0.75rem;">
+                  <div style="font-size:1rem; font-weight:800; color:#10291D;">Builds by purpose</div>
+                </div>
+                <div class="donut-chart-flex">
+                  <div style="width:125px; height:125px; position:relative; flex-shrink:0;">
+                    <canvas id="chart-purpose-donut"></canvas>
+                  </div>
+                  <div class="donut-legend-list">
+                    <div class="donut-legend-item">
+                      <span class="donut-legend-color" style="background:#0B7A4B;"></span>
+                      <span>Gaming 40%</span>
+                    </div>
+                    <div class="donut-legend-item">
+                      <span class="donut-legend-color" style="background:#10B981;"></span>
+                      <span>Office 20%</span>
+                    </div>
+                    <div class="donut-legend-item">
+                      <span class="donut-legend-color" style="background:#34D399;"></span>
+                      <span>AI / ML 15%</span>
+                    </div>
+                    <div class="donut-legend-item">
+                      <span class="donut-legend-color" style="background:#6EE7B7;"></span>
+                      <span>Video editing 15%</span>
+                    </div>
+                    <div class="donut-legend-item">
+                      <span class="donut-legend-color" style="background:#A7F3D0;"></span>
+                      <span>Student 10%</span>
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+            </div>
+
+            <!-- Lower Row: Recent user saved builds table matching Image 1 -->
+            <div class="admin-card-panel" style="margin-bottom:0; padding:1.35rem 1.4rem;">
+              <div class="panel-header-row" style="margin-bottom:1rem;">
+                <div>
+                  <div style="font-size:1.05rem; font-weight:800; color:#10291D;">Recent user saved builds</div>
+                  <div style="font-size:0.74rem; color:#64748B; margin-top:2px;">Search, filter and sort all configurations</div>
+                </div>
+
+                <div class="panel-filters-row">
+                  <input type="text" id="build-search-input" class="admin-search-input" style="width:170px; height:34px; padding:0.4rem 0.75rem;" placeholder="Search build or user...">
+                  
+                  <select id="build-status-filter" class="admin-select" style="height:34px; padding:0.4rem 0.75rem;">
+                    <option value="all">Status: All ▾</option>
+                    <option value="passed">100% Passed</option>
+                    <option value="warning">Warning</option>
+                    <option value="failed">Failed</option>
+                  </select>
+
+                  <button class="btn-table-action" onclick="window.AdminApp.exportBuildsCSV()" style="height:34px;">
+                    <span>Export CSV</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="admin-table-container">
+                <table class="admin-data-table">
+                  <thead>
+                    <tr>
+                      <th>BUILD ID</th>
+                      <th>USER</th>
+                      <th>CONFIGURATION</th>
+                      <th class="sortable th-sort-build" data-sort="price">PRICE ▾</th>
+                      <th>TDP</th>
+                      <th>STATUS</th>
+                      <th class="sortable th-sort-build" data-sort="date">DATE</th>
+                      <th>ACTION</th>
+                    </tr>
+                  </thead>
+                  <tbody id="user-builds-table-body">
+                    <!-- Dynamically Rendered matching Image 1 exactly -->
+                  </tbody>
+                </table>
+              </div>
+
+              <!-- Pagination matching Image 1: Showing 1-5 of 16 and < 1 2 3 4 > -->
+              <div class="admin-pagination-row" style="padding:0.75rem 0.5rem 0 0.5rem; background:transparent; border:none;">
+                <div id="build-pagination-info" style="font-size:0.78rem; color:#64748B;">Showing 1-5 of 16</div>
+                <div class="pagination-box-numbers">
+                  <button class="page-num-btn" onclick="window.AdminApp.prevBuildPage()">&lt;</button>
+                  <button class="page-num-btn active" id="btn-page-1" onclick="window.AdminApp.goToPage(1)">1</button>
+                  <button class="page-num-btn" id="btn-page-2" onclick="window.AdminApp.goToPage(2)">2</button>
+                  <button class="page-num-btn" id="btn-page-3" onclick="window.AdminApp.goToPage(3)">3</button>
+                  <button class="page-num-btn" id="btn-page-4" onclick="window.AdminApp.goToPage(4)">4</button>
+                  <button class="page-num-btn" onclick="window.AdminApp.nextBuildPage()">&gt;</button>
+                </div>
+              </div>
+            </div>
+
+          </div>
+
+
+          <!-- Right Column (Top Components + Recent Activity) -->
+          <div class="overview-right-col">
+            
+            <!-- Card: Top components matching Image 1 -->
+            <div class="admin-card-panel" style="margin-bottom:0; padding:1.25rem 1.35rem;">
+              <div style="font-size:1rem; font-weight:800; color:#10291D; margin-bottom:1rem;">Top components</div>
+              <div id="top-components-list">
+                <!-- Populated dynamically: Ryzen 5 5600 (9), RTX 4060 8GB (8), etc. -->
+              </div>
+            </div>
+
+            <!-- Card: Recent activity matching Image 1 -->
+            <div class="admin-card-panel" style="margin-bottom:0; padding:1.25rem 1.35rem;">
+              <div style="font-size:1rem; font-weight:800; color:#10291D; margin-bottom:1rem;">Recent activity</div>
+              <div class="activity-bullet-list" id="recent-activity-timeline">
+                <!-- Populated dynamically with green dots -->
+              </div>
+            </div>
+
+          </div>
+
+        </div>
+
+      </div>
+
+      <!-- =================================================================
+           TAB 2: HARDWARE INVENTORY      <!-- =================================================================
+           TAB 2: HARDWARE INVENTORY (CRUD) PANE (Feature 5)
+           ================================================================= -->
+      <div class="admin-tab-pane" id="tab-pane-inventory">
+        <div class="admin-card-panel">
+          <div class="panel-header-row">
+            <div>
+              <div class="panel-title">Hardware Components Catalog</div>
+              <div class="panel-subtitle">Manage, add, update, and remove PC components used in builds</div>
+            </div>
+
+            <div class="panel-filters-row">
+              <input type="text" id="admin-part-search" class="admin-search-input" placeholder="Search by name, brand, socket...">
+              <button class="btn-table-action" onclick="window.AdminApp.openBulkImportModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="17 8 12 3 7 8"/><line x1="12" y1="3" x2="12" y2="15"/></svg>
+                <span>Bulk Import CSV</span>
+              </button>
+              <button class="btn-add-primary" onclick="window.AdminApp.openAddModal()">
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></svg>
+                <span>Add Part</span>
+              </button>
+            </div>
+          </div>
+
+          <!-- Category Filter Chips -->
+          <div class="inventory-chips-container">
+            <button class="filter-chip active" data-cat="all">
+              <span>All Hardware</span>
+              <span class="chip-count">33</span>
+            </button>
+            <button class="filter-chip" data-cat="cpu">
+              <span>Processors (CPU)</span>
+              <span class="chip-count">6</span>
+            </button>
+            <button class="filter-chip" data-cat="motherboard">
+              <span>Motherboards</span>
+              <span class="chip-count">5</span>
+            </button>
+            <button class="filter-chip" data-cat="gpu">
+              <span>Graphics (GPU)</span>
+              <span class="chip-count">5</span>
+            </button>
+            <button class="filter-chip" data-cat="ram">
+              <span>Memory (RAM)</span>
+              <span class="chip-count">4</span>
+            </button>
+            <button class="filter-chip" data-cat="storage">
+              <span>NVMe Storage</span>
+              <span class="chip-count">4</span>
+            </button>
+            <button class="filter-chip" data-cat="psu">
+              <span>Power Supplies</span>
+              <span class="chip-count">3</span>
+            </button>
+            <button class="filter-chip" data-cat="case">
+              <span>Case Chassis</span>
+              <span class="chip-count">3</span>
+            </button>
+            <button class="filter-chip" data-cat="cooler">
+              <span>CPU Coolers</span>
+              <span class="chip-count">3</span>
+            </button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th>Component</th>
+                  <th>Category</th>
+                  <th>Socket / Interface</th>
+                  <th>TDP (W)</th>
+                  <th>Price (INR)</th>
+                  <th>Last Price Updated</th>
+                  <th>Stock</th>
+                  <th>Actions</th>
+                </tr>
+              </thead>
+              <tbody id="inventory-table-body">
+                <!-- Dynamically Rendered with Outdated Badges -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================================
+           TAB 3: COMPATIBILITY RULES PANE (Feature 6)
+           ================================================================= -->
+      <div class="admin-tab-pane" id="tab-pane-rules">
+        <div class="admin-card-panel">
+          <div class="panel-header-row">
+            <div>
+              <div class="panel-title">Hardware Compatibility Rule Engine</div>
+              <div class="panel-subtitle">Real-time validation rules for sockets, TDP headroom, and physical clearance</div>
+            </div>
+            <button class="btn-table-action" onclick="window.AdminApp.refreshRules()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="23 4 23 10 17 10"/><polyline points="1 20 1 14 7 14"/><path d="M3.51 9a9 9 0 0 1 14.85-3.36L23 10M1 14l4.64 4.36A9 9 0 0 0 20.49 15"/></svg>
+              <span>Refresh Rules</span>
+            </button>
+          </div>
+
+          <!-- 5 Rules Cards Grid with Toggle Switches -->
+          <div class="rules-cards-grid" id="rules-cards-grid">
+            <!-- Dynamically Rendered with On/Off Toggles -->
+          </div>
+
+          <!-- Interactive 2-Part Rule Simulator Panel -->
+          <div class="test-rule-panel">
+            <div class="panel-header-row" style="margin-bottom:0.5rem;">
+              <div>
+                <div class="panel-title" style="font-size:1.05rem;">Interactive Rule Simulator</div>
+                <div class="panel-subtitle">Test compatibility validation between two hardware components before saving</div>
+              </div>
+              <span class="table-badge">Diagnostic Sandbox</span>
+            </div>
+
+            <div class="test-rule-grid">
+              <div class="admin-form-group" style="margin-bottom:0;">
+                <label class="admin-form-label">Component 1 (Processor / CPU)</label>
+                <select id="test-part-a" class="admin-form-input">
+                  <option value="amd-am5">AMD Ryzen 7 7800X3D (AM5 / LGA 1718)</option>
+                  <option value="intel-1700">Intel Core i7-14700K (LGA1700)</option>
+                  <option value="amd-am4">AMD Ryzen 5 5600 (AM4 / PGA 1331)</option>
+                </select>
+              </div>
+
+              <div class="admin-form-group" style="margin-bottom:0;">
+                <label class="admin-form-label">Component 2 (Motherboard / Chipset)</label>
+                <select id="test-part-b" class="admin-form-input">
+                  <option value="mb-am5">ASUS ROG STRIX B650-A Gaming WiFi (AM5 Socket)</option>
+                  <option value="mb-1700">MSI MAG Z790 TOMAHAWK WIFI (LGA1700 Socket)</option>
+                  <option value="mb-am4">ASUS Prime B550M-A WiFi II (AM4 Socket)</option>
+                </select>
+              </div>
+
+              <button class="btn-add-primary" onclick="window.AdminApp.testRuleSimulator()" style="height:42px;">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="5 3 19 12 5 21 5 3"/></svg>
+                <span>Run Rule Test</span>
+              </button>
+            </div>
+
+            <!-- Result Box -->
+            <div id="test-rule-result-box" class="test-rule-result-box"></div>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================================
+           TAB 4: SAVED BUILDS PANE (FULL DATABASE)
+           ================================================================= -->
+      <div class="admin-tab-pane" id="tab-pane-builds">
+        <div class="admin-card-panel">
+          <div class="panel-header-row">
+            <div>
+              <div class="panel-title">All Saved User Configurations</div>
+              <div class="panel-subtitle">Inspect user-submitted PC builds and check compatibility logs</div>
+            </div>
+            <button class="btn-table-action" onclick="window.AdminApp.exportBuildsCSV()">
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></svg>
+              <span>Export CSV</span>
+            </button>
+          </div>
+
+          <div class="admin-table-container">
+            <table class="admin-data-table">
+              <thead>
+                <tr>
+                  <th>Build ID</th>
+                  <th>User</th>
+                  <th>Configuration Title</th>
+                  <th>Est. Price</th>
+                  <th>TDP</th>
+                  <th>Status</th>
+                  <th>Date</th>
+                  <th>Action</th>
+                </tr>
+              </thead>
+              <tbody id="user-builds-table-body-full">
+                <!-- Dynamically Rendered -->
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+
+      <!-- =================================================================
+           TAB 5: USER MANAGEMENT & RBAC PANE (Feature 2)
+           ================================================================= -->
+      <div class="admin-tab-pane" id="tab-pane-users">
+        
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:1.5rem;flex-wrap:wrap;gap:12px">
+          <div>
+            <div style="display:flex;align-items:center;gap:12px;">
+              <h1 style="margin:0;font:800 26px 'Plus Jakarta Sans',sans-serif">User Management</h1>
+              <span id="user-count-badge" style="font-size:12px;font-weight:700;padding:4px 10px;border-radius:99px;background:#D8F3E4;color:#085E3A;border:1px solid #C1E7D1;">13 Total Accounts</span>
+            </div>
+            <div style="font-size:13px;color:#3D5A4C;margin-top:4px">Role-based access control: new accounts are always Users; Admin is assigned by the system.</div>
+          </div>
+          <div style="display:flex;gap:10px;align-items:center;">
+            <button class="bt" onclick="window.AdminApp.openAddUserModal()" style="height:40px;border:0;border-radius:10px;background:#0B7A4B;color:#fff;font:600 14px Inter,sans-serif;padding:0 18px;cursor:pointer;">+ Add User</button>
+            <button class="bt" onclick="window.AdminApp.exportUsersCSV()" style="height:40px;border:1px solid #BFD9CB;border-radius:10px;background:#fff;color:#10291D;font:600 14px Inter,sans-serif;padding:0 18px;cursor:pointer;">Export CSV</button>
+          </div>
+        </div>
+
+        <div class="cd tbl" id="tbl-users" style="padding:0;overflow:hidden;background:#fff;border:1px solid #D6EADF;border-radius:16px;">
+          <div style="padding:18px 22px;display:flex;gap:10px;flex-wrap:wrap;align-items:center;">
+            <input class="in" id="q-users" placeholder="Search name, username, or email…" aria-label="Search users" style="height:38px;box-sizing:border-box;border:1px solid #BFD9CB;border-radius:10px;padding:0 12px;font:400 13px Inter,sans-serif;width:260px;outline:none;">
+            <select class="sel" id="role-users" aria-label="Filter by role" style="height:38px;border:1px solid #BFD9CB;border-radius:10px;background:#fff;font:600 13px Inter,sans-serif;padding:0 10px;outline:none;">
+              <option value="all">Role: All</option>
+              <option value="user">User</option>
+              <option value="admin">Admin</option>
+            </select>
+            <select class="sel" id="status-users" aria-label="Filter by status" style="height:38px;border:1px solid #BFD9CB;border-radius:10px;background:#fff;font:600 13px Inter,sans-serif;padding:0 10px;outline:none;">
+              <option value="all">Status: All</option>
+              <option value="active">Active</option>
+              <option value="blocked">Blocked</option>
+            </select>
+            <span id="user-match-count" style="margin-left:auto;font-size:13px;color:#3D5A4C;font-weight:600;">Showing 13 accounts</span>
+          </div>
+
+          <div class="tr th" style="display:grid;grid-template-columns:1.8fr 1fr 100px 130px 90px 110px 240px;gap:10px;padding:13px 16px;background:#F3FAF6;font:600 11px Inter,sans-serif;letter-spacing:.06em;color:#3D5A4C;border-top:1px solid #E3F0E8;">
+            <span>USER</span>
+            <span>USERNAME</span>
+            <span>ROLE</span>
+            <span>REGISTERED</span>
+            <span>BUILDS</span>
+            <span>STATUS</span>
+            <span>ACTIONS</span>
+          </div>
+
+          <div id="users-rows-container" style="max-height:560px;overflow-y:auto;"><!-- User 1: Alex Morgan -->
+          <div class="tr" style="display:grid;grid-template-columns:1.6fr 1fr 100px 130px 90px 110px 240px;gap:10px;align-items:center;padding:13px 16px;border-top:1px solid #E3F0E8;">
+            <span style="display:flex;align-items:center;gap:10px">
+              <b style="width:34px;height:34px;border-radius:50%;background:#D8F3E4;color:#085E3A;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">AM</b>
+              <b>Alex Morgan</b>
+            </span>
+            <span>alex_m</span>
+            <span class="p" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#F3FAF6;border:1px solid #D6EADF;width:fit-content">User</span>
+            <span style="font-size:12px;color:#3D5A4C">Sep 12, 2026</span>
+            <b>4</b>
+            <span class="p pg" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#D8F3E4;color:#085E3A">● Active</span>
+            <span style="display:flex;gap:6px">
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Block</button>
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Reset password</button>
+            </span>
+          </div>
+
+          <!-- User 2: Rohan Sharma -->
+          <div class="tr" style="display:grid;grid-template-columns:1.6fr 1fr 100px 130px 90px 110px 240px;gap:10px;align-items:center;padding:13px 16px;border-top:1px solid #E3F0E8;">
+            <span style="display:flex;align-items:center;gap:10px">
+              <b style="width:34px;height:34px;border-radius:50%;background:#D8F3E4;color:#085E3A;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">RS</b>
+              <b>Rohan Sharma</b>
+            </span>
+            <span>rohan_s</span>
+            <span class="p" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#F3FAF6;border:1px solid #D6EADF;width:fit-content">User</span>
+            <span style="font-size:12px;color:#3D5A4C">Sep 15, 2026</span>
+            <b>3</b>
+            <span class="p pg" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#D8F3E4;color:#085E3A">● Active</span>
+            <span style="display:flex;gap:6px">
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Block</button>
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Reset password</button>
+            </span>
+          </div>
+
+          <!-- User 3: Priya Patel -->
+          <div class="tr" style="display:grid;grid-template-columns:1.6fr 1fr 100px 130px 90px 110px 240px;gap:10px;align-items:center;padding:13px 16px;border-top:1px solid #E3F0E8;">
+            <span style="display:flex;align-items:center;gap:10px">
+              <b style="width:34px;height:34px;border-radius:50%;background:#D8F3E4;color:#085E3A;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">PP</b>
+              <b>Priya Patel</b>
+            </span>
+            <span>priya_p</span>
+            <span class="p" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#F3FAF6;border:1px solid #D6EADF;width:fit-content">User</span>
+            <span style="font-size:12px;color:#3D5A4C">Sep 18, 2026</span>
+            <b>5</b>
+            <span class="p pg" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#D8F3E4;color:#085E3A">● Active</span>
+            <span style="display:flex;gap:6px">
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Block</button>
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Reset password</button>
+            </span>
+          </div>
+
+          <!-- User 4: Meera Joshi -->
+          <div class="tr" style="display:grid;grid-template-columns:1.6fr 1fr 100px 130px 90px 110px 240px;gap:10px;align-items:center;padding:13px 16px;border-top:1px solid #E3F0E8;">
+            <span style="display:flex;align-items:center;gap:10px">
+              <b style="width:34px;height:34px;border-radius:50%;background:#D8F3E4;color:#085E3A;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">MJ</b>
+              <b>Meera Joshi</b>
+            </span>
+            <span>meera_j</span>
+            <span class="p" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#F3FAF6;border:1px solid #D6EADF;width:fit-content">User</span>
+            <span style="font-size:12px;color:#3D5A4C">Sep 21, 2026</span>
+            <b>1</b>
+            <span class="p pf" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#FEE2E2;color:#9B1C1C">⛔ Blocked</span>
+            <span style="display:flex;gap:6px">
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Unblock</button>
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Reset password</button>
+            </span>
+          </div>
+
+          <!-- User 5: SI Admin -->
+          <div class="tr" style="display:grid;grid-template-columns:1.6fr 1fr 100px 130px 90px 110px 240px;gap:10px;align-items:center;padding:13px 16px;border-top:1px solid #E3F0E8;">
+            <span style="display:flex;align-items:center;gap:10px">
+              <b style="width:34px;height:34px;border-radius:50%;background:#D8F3E4;color:#085E3A;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">SA</b>
+              <b>SI Admin</b>
+            </span>
+            <span>si_admin</span>
+            <span class="p pg" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#D8F3E4;color:#085E3A;width:fit-content">Admin</span>
+            <span style="font-size:12px;color:#3D5A4C">Aug 30, 2026</span>
+            <b>0</b>
+            <span class="p pg" style="display:inline-block;padding:4px 10px;border-radius:99px;font:600 12px Inter,sans-serif;background:#D8F3E4;color:#085E3A">● Active</span>
+            <span style="display:flex;gap:6px">
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Block</button>
+              <button class="b2" style="height:30px;border:1px solid #BFD9CB;border-radius:8px;background:#fff;font:600 12px Inter,sans-serif;padding:0 10px;cursor:pointer;">Reset password</button>
+            </span>
+          </div>
+
+        </div>
+        </div>
+
+        <div style="font-size:12px;color:#3D5A4C;margin-top:12px;">Block, unblock and password reset ask for confirmation before they are applied.</div>
+
+      </div>
+
+
+
+    </main>
+  </div>
+
+
+  <!-- ===================================================================
+       SIDE DRAWER: INSPECT USER SAVED BUILD (Feature 4)
+       =================================================================== -->
+  <div class="admin-drawer-overlay" id="admin-drawer-overlay" onclick="window.AdminApp.closeBuildDrawer()"></div>
+  <aside class="admin-side-drawer" id="admin-side-drawer">
+    <div class="drawer-header">
+      <div>
+        <div style="display:flex; align-items:center; gap:0.5rem;">
+          <span class="table-badge" id="drawer-build-badge">BLD-9841</span>
+          <h3 id="drawer-build-title" style="margin:0; font-size:1.15rem;">Configuration Specs</h3>
+        </div>
+        <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:4px;" id="drawer-build-meta">
+          Created by Alex Morgan • Oct 02, 2026
+        </div>
+      </div>
+      <button class="btn-modal-close" onclick="window.AdminApp.closeBuildDrawer()">✕</button>
+    </div>
+
+    <div class="drawer-body">
+      <!-- 4 Telemetry Metrics Grid -->
+      <div class="drawer-metrics-grid">
+        <div class="drawer-metric-box">
+          <div class="drawer-metric-label">Estimated Price</div>
+          <div class="drawer-metric-val green" id="drawer-build-price">₹1,18,000</div>
+        </div>
+        <div class="drawer-metric-box">
+          <div class="drawer-metric-label">Peak Power Draw</div>
+          <div class="drawer-metric-val" id="drawer-build-tdp">520 Watts</div>
+        </div>
+        <div class="drawer-metric-box">
+          <div class="drawer-metric-label">Recommended PSU</div>
+          <div class="drawer-metric-val" id="drawer-build-psu">700W+</div>
+        </div>
+        <div class="drawer-metric-box">
+          <div class="drawer-metric-label">Compatibility Engine</div>
+          <div style="margin-top:4px;">
+            <span id="drawer-build-status" class="status-badge status-badge-passed">100% Passed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Notes / Analysis -->
+      <div style="background:#F8FDF9; border:1px solid var(--border-card); border-radius:12px; padding:0.9rem 1rem;">
+        <div style="font-size:0.72rem; font-weight:700; text-transform:uppercase; color:var(--text-secondary); margin-bottom:4px;">Validation Summary</div>
+        <div id="drawer-build-notes" style="font-size:0.84rem; color:var(--text-main); line-height:1.45;">AM5 architecture verified. PSU capacity includes 150W safety margin for GPU transient loads.</div>
+      </div>
+
+      <!-- Component Breakdown Table -->
+      <div>
+        <div style="font-weight:700; font-size:0.92rem; color:var(--text-main); margin-bottom:0.5rem;">Selected Bill of Materials</div>
+        <div class="admin-table-container">
+          <table class="admin-data-table" style="font-size:0.8rem;">
+            <thead>
+              <tr>
+                <th>Category</th>
+                <th>Component</th>
+                <th>TDP</th>
+                <th>Price</th>
+              </tr>
+            </thead>
+            <tbody id="drawer-parts-tbody">
+              <!-- Dynamically Rendered -->
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <div class="drawer-footer">
+      <button class="btn-table-action" onclick="window.print()">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><polyline points="6 9 6 2 18 2 18 9"/><path d="M6 18H4a2 2 0 0 1-2-2v-5a2 2 0 0 1 2-2h16a2 2 0 0 1 2 2v5a2 2 0 0 1-2 2h-2"/><rect x="6" y="14" width="12" height="8"/></svg>
+        <span>Print Specification</span>
+      </button>
+      <button class="btn-add-primary" onclick="window.AdminApp.closeBuildDrawer()">Close Details</button>
+    </div>
+  </aside>
+
+
+  <!-- ===================================================================
+       MODAL 1: ADD / EDIT HARDWARE COMPONENT (Feature 5)
+       =================================================================== -->
+  <div class="admin-modal-overlay" id="modal-add-part">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 id="modal-part-title">Add New Hardware Component</h3>
+        <button class="btn-modal-close" onclick="window.AdminApp.closeModal('modal-add-part')">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="form-add-part" onsubmit="window.AdminApp.handleSavePart(event)">
+          
+          <div class="admin-form-group">
+            <label class="admin-form-label">Category</label>
+            <select id="part-cat-select" class="admin-form-input" required>
+              <option value="cpu">Processor (CPU)</option>
+              <option value="motherboard">Motherboard</option>
+              <option value="gpu">Graphics Card (GPU)</option>
+              <option value="ram">Memory (RAM)</option>
+              <option value="storage">NVMe Storage</option>
+              <option value="cooler">CPU Cooler</option>
+              <option value="psu">Power Supply</option>
+              <option value="case">Case Chassis</option>
+            </select>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label class="admin-form-label">Component Name</label>
+              <input type="text" id="part-name-input" class="admin-form-input" placeholder="e.g. AMD Ryzen 7 7800X3D" required>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Brand / Manufacturer</label>
+              <input type="text" id="part-brand-input" class="admin-form-input" placeholder="e.g. AMD, ASUS, Corsair" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label class="admin-form-label">Socket / Interface Specs</label>
+              <input type="text" id="part-socket-input" class="admin-form-input" placeholder="e.g. AM5, LGA1700, DDR5" required>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Power Consumption / TDP (Watts)</label>
+              <input type="number" id="part-tdp-input" class="admin-form-input" placeholder="e.g. 120" required min="0">
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label class="admin-form-label">Price in INR (₹)</label>
+              <input type="number" id="part-price-input" class="admin-form-input" placeholder="e.g. 34999" required min="1">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Image URL / Local Asset Path</label>
+              <input type="text" id="part-img-input" class="admin-form-input" placeholder="assets/amd_ryzen_box.jpg">
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.5rem;">
+            <button type="button" class="btn-table-action" onclick="window.AdminApp.closeModal('modal-add-part')">Cancel</button>
+            <button type="submit" class="btn-add-primary">Save to Catalog</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================
+       MODAL 4: ADD / EDIT USER ACCOUNT (User Management)
+       =================================================================== -->
+  <div class="admin-modal-overlay" id="modal-add-user">
+    <div class="admin-modal-box">
+      <div class="admin-modal-header">
+        <h3 id="modal-user-title">Add New User Account</h3>
+        <button class="btn-modal-close" onclick="window.AdminApp.closeModal('modal-add-user')">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <form id="form-add-user" onsubmit="window.AdminApp.handleSaveUser(event)">
+          <input type="hidden" id="user-form-id" value="">
+          
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label class="admin-form-label">Full Name *</label>
+              <input type="text" id="user-form-name" class="admin-form-input" placeholder="e.g. Vikram Mehta" required>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Email Address *</label>
+              <input type="email" id="user-form-email" class="admin-form-input" placeholder="e.g. vikram@example.com" required>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label class="admin-form-label">System Role *</label>
+              <select id="user-form-role" class="admin-form-input" required>
+                <option value="User">Standard User (Builder privileges)</option>
+                <option value="Admin">System Administrator (Full CRUD)</option>
+              </select>
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Account Status *</label>
+              <select id="user-form-status" class="admin-form-input" required>
+                <option value="Active">Active (Permitted Access)</option>
+                <option value="Blocked">Blocked (Access Revoked)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="form-grid-2">
+            <div class="admin-form-group">
+              <label class="admin-form-label">Password</label>
+              <input type="password" id="user-form-password" class="admin-form-input" placeholder="Password (min 6 chars)" minlength="6">
+            </div>
+            <div class="admin-form-group">
+              <label class="admin-form-label">Initial Builds Count</label>
+              <input type="number" id="user-form-builds" class="admin-form-input" value="0" min="0">
+            </div>
+          </div>
+
+          <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.5rem;">
+            <button type="button" class="btn-table-action" onclick="window.AdminApp.closeModal('modal-add-user')">Cancel</button>
+            <button type="submit" class="btn-add-primary" id="btn-save-user-submit">Save User Account</button>
+          </div>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===================================================================
+       MODAL 2: BULK IMPORT VIA CSV (Feature 5)
+       =================================================================== -->
+  <div class="admin-modal-overlay" id="modal-bulk-import">
+    <div class="admin-modal-box" style="max-width:680px;">
+      <div class="admin-modal-header">
+        <div>
+          <h3>Bulk Import Hardware Components via CSV</h3>
+          <div style="font-size:0.78rem; color:var(--text-secondary); margin-top:2px;">
+            Paste comma-separated values (CSV) with header: Category, Name, Brand, Socket, TDP, PriceINR, Image
+          </div>
+        </div>
+        <button class="btn-modal-close" onclick="window.AdminApp.closeModal('modal-bulk-import')">✕</button>
+      </div>
+
+      <div class="admin-modal-body">
+        <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.5rem;">
+          <label class="admin-form-label" style="margin:0;">CSV Data Input</label>
+          <button type="button" class="btn-table-action" onclick="window.AdminApp.loadSampleCSV()">
+            <span>Load Sample CSV Data</span>
+          </button>
+        </div>
+
+        <textarea id="csv-import-textarea" class="admin-form-input" rows="6" style="width:100%; font-family:monospace; font-size:0.8rem;" oninput="window.AdminApp.parseAndPreviewCSV()" placeholder="Category,Name,Brand,Socket,TDP,PriceINR,Image&#10;cpu,AMD Ryzen 5 7500F,AMD,AM5,65,14999,assets/amd_ryzen_box.jpg"></textarea>
+
+        <div style="margin-top:1rem;">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:0.4rem;">
+            <span style="font-size:0.8rem; font-weight:700; color:var(--text-main);">Parsed Preview</span>
+            <span id="csv-preview-count" class="table-badge">0 items parsed</span>
+          </div>
+          <div id="csv-preview-container" class="admin-table-container" style="max-height:160px; overflow-y:auto;">
+            <p style="padding:1rem; text-align:center; color:var(--text-muted); font-size:0.8rem;">Click "Load Sample CSV Data" or paste CSV text above to preview rows.</p>
+          </div>
+        </div>
+
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.5rem;">
+          <button type="button" class="btn-table-action" onclick="window.AdminApp.closeModal('modal-bulk-import')">Cancel</button>
+          <button type="button" class="btn-add-primary" onclick="window.AdminApp.executeBulkImport()">Confirm & Import to Catalog</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- ===================================================================
+       MODAL 3: CONFIRMATION DIALOG (Feature 2 & 8)
+       =================================================================== -->
+  <div class="admin-modal-overlay" id="modal-confirm-dialog">
+    <div class="admin-modal-box" style="max-width:480px;">
+      <div class="admin-modal-header">
+        <h3 id="confirm-dialog-title">Confirm Action</h3>
+        <button class="btn-modal-close" onclick="window.AdminApp.closeModal('modal-confirm-dialog')">✕</button>
+      </div>
+      <div class="admin-modal-body">
+        <p id="confirm-dialog-message" style="font-size:0.88rem; color:var(--text-main); line-height:1.5;">Are you sure you want to proceed with this administrative change?</p>
+        <div style="display:flex; justify-content:flex-end; gap:0.75rem; margin-top:1.5rem;">
+          <button type="button" class="btn-table-action" onclick="window.AdminApp.closeModal('modal-confirm-dialog')">Cancel</button>
+          <button type="button" class="btn-add-primary" onclick="window.AdminApp.handleConfirmAction()">Confirm Action</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+
+  <!-- Floating Toast Notification System (Feature 8) -->
+  <div id="admin-toast-container"></div>
+
+  <!-- Scripts -->
+  <script src="js/data/components.js?v=20261026_v8"></script>
+  <script src="js/admin.js?v=20261026_v8"></script>
+
+  <script>
+    // Ensure User Management Table is initialized cleanly with all data
+    document.addEventListener('DOMContentLoaded', () => {
+      if (window.AdminApp && typeof window.AdminApp.renderUserManagementTable === 'function') {
+        window.AdminApp.renderUserManagementTable();
+      }
+    });
+  </script>
+</body>
+
+</html>

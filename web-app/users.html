@@ -1,0 +1,790 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildWise - User Management & RBAC</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@600;700;800&family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+:root {
+  --primary: #0B7A4B;
+  --primary-hover: #085E3A;
+  --primary-light: #D8F3E4;
+  --bg-page: #F3FAF6;
+  --border: #D6EADF;
+  --border-light: #E3F0E8;
+  --text-main: #10291D;
+  --text-muted: #3D5A4C;
+  --card-bg: #FFFFFF;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { margin: 0; font-family: 'Inter', sans-serif; background: var(--bg-page); color: var(--text-main); font-size: 14px; }
+
+.ad { display: flex; min-height: 100vh; background: var(--bg-page); }
+
+/* Left Sidebar */
+.sb {
+  width: 240px;
+  flex: none;
+  background: #fff;
+  border-right: 1px solid var(--border);
+  display: flex;
+  flex-direction: column;
+  padding: 20px 14px;
+  gap: 4px;
+}
+.sb-logo {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 0 6px 16px;
+  border-bottom: 1px solid var(--border-light);
+  margin-bottom: 12px;
+}
+.sb-logo-badge {
+  width: 38px;
+  height: 38px;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font: 800 16px 'Plus Jakarta Sans', sans-serif;
+  letter-spacing: -0.5px;
+}
+.sb-logo-title {
+  font: 800 17px 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+  line-height: 1.1;
+}
+.sb-logo-sub {
+  font: 600 11px Inter, sans-serif;
+  color: var(--primary-hover);
+  background: var(--primary-light);
+  border-radius: 6px;
+  padding: 2px 6px;
+  margin-top: 3px;
+  display: inline-block;
+}
+
+.sb h6 {
+  margin: 16px 12px 6px;
+  font: 700 11px Inter, sans-serif;
+  letter-spacing: .08em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.sb a {
+  padding: 10px 12px;
+  border-radius: 10px;
+  color: var(--text-muted);
+  font-weight: 500;
+  text-decoration: none;
+  transition: all .15s ease;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+.sb a:hover {
+  background: var(--bg-page);
+  color: var(--primary);
+}
+.sb a.on {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 700;
+}
+
+.sb-footer {
+  margin-top: auto;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  padding-top: 16px;
+  border-top: 1px solid var(--border-light);
+}
+
+/* Main Area */
+.mn { flex: 1; min-width: 0; padding: 28px 36px; display: flex; flex-direction: column; gap: 20px; }
+
+/* Topbar Header */
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+.topbar h1 {
+  margin: 0;
+  font: 800 26px 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+}
+.topbar-sub {
+  font-size: 13px;
+  color: var(--text-muted);
+  margin-top: 4px;
+}
+.topbar-actions {
+  display: flex;
+  gap: 10px;
+  align-items: center;
+}
+
+/* KPI Cards */
+.kpi-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+  gap: 16px;
+}
+.kpi-card {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 16px 20px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.kpi-label {
+  font: 600 11px Inter, sans-serif;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+  text-transform: uppercase;
+}
+.kpi-val {
+  font: 800 24px 'Plus Jakarta Sans', sans-serif;
+  color: var(--text-main);
+}
+.kpi-sub {
+  font-size: 12px;
+  color: var(--primary);
+  font-weight: 500;
+}
+
+/* Table Card */
+.cd {
+  background: #fff;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  padding: 22px;
+}
+.tbl { padding: 0; overflow: hidden; }
+
+/* Filter Bar */
+.filter-bar {
+  padding: 16px 22px;
+  display: flex;
+  gap: 10px;
+  flex-wrap: wrap;
+  align-items: center;
+  background: #fff;
+}
+.in {
+  height: 38px;
+  box-sizing: border-box;
+  border: 1px solid #BFD9CB;
+  border-radius: 10px;
+  padding: 0 14px;
+  font: 400 13px Inter, sans-serif;
+  width: 260px;
+  outline: none;
+  transition: border-color .15s;
+}
+.in:focus { border-color: var(--primary); box-shadow: 0 0 0 2px var(--primary-light); }
+.sel {
+  height: 38px;
+  border: 1px solid #BFD9CB;
+  border-radius: 10px;
+  background: #fff;
+  font: 600 13px Inter, sans-serif;
+  padding: 0 12px;
+  outline: none;
+  cursor: pointer;
+  color: var(--text-main);
+  transition: border-color .15s;
+}
+.sel:focus { border-color: var(--primary); }
+
+/* Table Grid */
+.tr {
+  display: grid;
+  align-items: center;
+  padding: 13px 18px;
+  border-top: 1px solid var(--border-light);
+  grid-template-columns: 1.6fr 1.1fr 100px 130px 80px 110px 220px;
+  gap: 12px;
+  transition: background .12s ease;
+}
+.tr:hover { background: #FAFDFB; }
+.th {
+  background: #F3FAF6;
+  border-top: 1px solid var(--border);
+  font: 700 11px Inter, sans-serif;
+  letter-spacing: .06em;
+  color: var(--text-muted);
+}
+.th:hover { background: #F3FAF6; }
+
+/* Badges & Pills */
+.p {
+  display: inline-block;
+  padding: 4px 10px;
+  border-radius: 99px;
+  font: 600 12px Inter, sans-serif;
+  text-align: center;
+  width: fit-content;
+}
+.pg { background: #D8F3E4; color: #085E3A; border: 1px solid #C4EDD6; }
+.pf { background: #FEE2E2; color: #9B1C1C; border: 1px solid #FECACA; }
+.p-role { background: #F3FAF6; border: 1px solid var(--border); color: var(--text-main); }
+.p-role-admin { background: #D8F3E4; border: 1px solid #C4EDD6; color: #085E3A; font-weight: 700; }
+
+/* Buttons */
+.bt {
+  height: 38px;
+  border: 0;
+  border-radius: 10px;
+  background: var(--primary);
+  color: #fff;
+  font: 600 13px Inter, sans-serif;
+  padding: 0 16px;
+  cursor: pointer;
+  transition: all .15s ease;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.bt:hover { background: var(--primary-hover); }
+.b2 {
+  height: 32px;
+  border: 1px solid #BFD9CB;
+  border-radius: 8px;
+  background: #fff;
+  font: 600 12px Inter, sans-serif;
+  padding: 0 10px;
+  color: var(--text-main);
+  white-space: nowrap;
+  cursor: pointer;
+  transition: all .15s ease;
+}
+.b2:hover { background: #F3FAF6; border-color: var(--primary); color: var(--primary); }
+.b-del {
+  height: 32px;
+  width: 32px;
+  padding: 0;
+  border: 1px solid #FECACA;
+  border-radius: 8px;
+  background: #FFF5F5;
+  color: #DC2626;
+  font-weight: 700;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: all .15s ease;
+}
+.b-del:hover { background: #FEE2E2; }
+
+/* Modal */
+.modal-overlay {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(16, 41, 29, 0.45);
+  backdrop-filter: blur(4px);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+.modal-overlay.active { display: flex; }
+.modal-card {
+  background: #fff;
+  border-radius: 18px;
+  border: 1px solid var(--border);
+  box-shadow: 0 20px 45px rgba(0,0,0,0.15);
+  width: 440px;
+  max-width: 90vw;
+  padding: 26px;
+  display: flex;
+  flex-direction: column;
+  gap: 16px;
+}
+.modal-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.modal-title { font: 800 18px 'Plus Jakarta Sans', sans-serif; color: var(--text-main); }
+.modal-close {
+  background: none;
+  border: none;
+  font-size: 20px;
+  cursor: pointer;
+  color: var(--text-muted);
+}
+.modal-form { display: flex; flex-direction: column; gap: 14px; }
+.form-group { display: flex; flex-direction: column; gap: 6px; }
+.form-group label { font: 600 12px Inter, sans-serif; color: var(--text-muted); }
+.form-group input, .form-group select {
+  height: 38px;
+  border: 1px solid #BFD9CB;
+  border-radius: 10px;
+  padding: 0 12px;
+  font: 400 13px Inter, sans-serif;
+  outline: none;
+}
+.form-group input:focus, .form-group select:focus {
+  border-color: var(--primary);
+  box-shadow: 0 0 0 2px var(--primary-light);
+}
+
+/* Toast */
+.toast-box {
+  position: fixed;
+  bottom: 24px;
+  right: 24px;
+  background: #10291D;
+  color: #fff;
+  padding: 12px 20px;
+  border-radius: 12px;
+  font: 500 13px Inter, sans-serif;
+  box-shadow: 0 8px 24px rgba(0,0,0,0.18);
+  display: none;
+  z-index: 10000;
+  transition: all .2s ease;
+}
+
+@media(max-width:1050px){
+  .sb { display: none; }
+  .mn { padding: 20px 16px; }
+  .tbl { overflow-x: auto; }
+  .tbl .tr { min-width: 960px; }
+}
+</style>
+</head>
+<body>
+<div class="ad">
+
+<!-- SIDEBAR -->
+<aside class="sb">
+  <div class="sb-logo">
+    <div class="sb-logo-badge">BW</div>
+    <div class="sb-logo-title">
+      BuildWise
+      <div><span class="sb-logo-sub">Admin Control</span></div>
+    </div>
+  </div>
+
+  <h6>MANAGEMENT</h6>
+  <a href="admin.html">Overview &amp; KPIs</a>
+  <a href="admin.html#inventory">Hardware Inventory</a>
+  <a href="admin.html#rules">Compatibility Rules</a>
+  <a href="admin.html#builds">Saved User Builds</a>
+  <a href="users.html" class="on">User Management</a>
+
+
+
+  <div class="sb-footer">
+    <button class="b2" style="height:40px;color:var(--primary);font-weight:700;display:flex;align-items:center;justify-content:center;gap:6px" onclick="location.href='dashboard.html'">
+      ← Return to Dashboard
+    </button>
+    <div style="font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;padding:4px">
+      <span>Logged in as <b>SI Admin</b></span>
+      <b style="color:var(--primary)">● Online</b>
+    </div>
+  </div>
+</aside>
+
+<!-- MAIN CONTENT -->
+<main class="mn">
+  <div class="topbar">
+    <div>
+      <h1>User Management</h1>
+      <div class="topbar-sub">Role-based access control (RBAC): new accounts are Users; Admin roles manage inventory, rules, and system access.</div>
+    </div>
+    <div class="topbar-actions">
+      <button class="bt" onclick="openAddUserModal()">+ Add User</button>
+      <button class="bt" style="background:#fff;border:1px solid #BFD9CB;color:var(--text-main)" onclick="exportCSV()">Export CSV</button>
+    </div>
+  </div>
+
+  <!-- KPI CARDS -->
+  <div class="kpi-row">
+    <div class="kpi-card">
+      <span class="kpi-label">Total Accounts</span>
+      <span class="kpi-val" id="kpi-total">6</span>
+      <span class="kpi-sub">All registered members</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Active Users</span>
+      <span class="kpi-val" id="kpi-active" style="color:var(--primary)">5</span>
+      <span class="kpi-sub">In good standing</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Admin Roles</span>
+      <span class="kpi-val" id="kpi-admins">1</span>
+      <span class="kpi-sub">Elevated privileges</span>
+    </div>
+    <div class="kpi-card">
+      <span class="kpi-label">Blocked Accounts</span>
+      <span class="kpi-val" id="kpi-blocked" style="color:#DC2626">1</span>
+      <span class="kpi-sub">Access suspended</span>
+    </div>
+  </div>
+
+  <!-- USERS TABLE -->
+  <div class="cd tbl" id="tbl">
+    <div class="filter-bar">
+      <input class="in" id="q" placeholder="Search name, username, or email…" aria-label="Search users">
+      <select class="sel" id="role" aria-label="Filter by role">
+        <option value="">Role: All</option>
+        <option value="User">User</option>
+        <option value="Admin">Admin</option>
+      </select>
+      <select class="sel" id="status" aria-label="Filter by status">
+        <option value="">Status: All</option>
+        <option value="Active">Active</option>
+        <option value="Blocked">Blocked</option>
+      </select>
+    </div>
+
+    <div class="tr th">
+      <span>USER</span>
+      <span>USERNAME</span>
+      <span>ROLE</span>
+      <span>REGISTERED</span>
+      <span>BUILDS</span>
+      <span>STATUS</span>
+      <span>ACTIONS</span>
+    </div>
+
+    <div id="users-tbody">
+      <!-- Dynamic Rows Rendered by JS -->
+    </div>
+  </div>
+
+  <div style="font-size:12px;color:var(--text-muted);display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px">
+    <span>Block, unblock, and password reset ask for confirmation before they are applied.</span>
+    <span>Auto-synchronized with Admin Control Panel</span>
+  </div>
+</main>
+
+</div>
+
+<!-- ADD USER MODAL -->
+<div class="modal-overlay" id="modal-add-user">
+  <div class="modal-card">
+    <div class="modal-header">
+      <div class="modal-title">Add New User Account</div>
+      <button class="modal-close" onclick="closeAddUserModal()">✕</button>
+    </div>
+    <form class="modal-form" id="form-new-user" onsubmit="saveNewUser(event)">
+      <div class="form-group">
+        <label for="inp-name">Full Name</label>
+        <input id="inp-name" placeholder="e.g. Rahul Verma" required>
+      </div>
+      <div class="form-group">
+        <label for="inp-email">Email Address</label>
+        <input id="inp-email" type="email" placeholder="e.g. rahul@example.com" required>
+      </div>
+      <div class="form-group">
+        <label for="inp-role">Account Role</label>
+        <select id="inp-role">
+          <option value="User">User (Standard Access)</option>
+          <option value="Admin">Admin (Full Control)</option>
+        </select>
+      </div>
+      <div class="form-group">
+        <label for="inp-status">Initial Status</label>
+        <select id="inp-status">
+          <option value="Active">Active</option>
+          <option value="Blocked">Blocked</option>
+        </select>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;margin-top:10px">
+        <button type="button" class="b2" onclick="closeAddUserModal()">Cancel</button>
+        <button type="submit" class="bt">Create User</button>
+      </div>
+    </form>
+  </div>
+</div>
+
+<!-- TOAST -->
+<div class="toast-box" id="toast">Action completed</div>
+
+<script>
+// INITIAL SEED USERS (aligned with admin.js)
+const INITIAL_USERS = [
+  { id: 'USR-101', name: 'Priyansh Panchal', username: 'priyansh', email: 'priyanshpanchal1109@gmail.com', role: 'Admin', registered: 'Aug 15, 2026', buildsCount: 8, status: 'Active', initials: 'PP' },
+  { id: 'USR-102', name: 'Rahul Patel', username: 'rahul_pc', email: 'rahul@smartpc.edu', role: 'User', registered: 'Oct 24, 2026', buildsCount: 4, status: 'Active', initials: 'RP' },
+  { id: 'USR-103', name: 'Admin Superuser', username: 'admin', email: 'admin@pc.com', role: 'Admin', registered: 'Aug 01, 2026', buildsCount: 12, status: 'Active', initials: 'AS' },
+  { id: 'USR-104', name: 'Master Builder Pro', username: 'builder', email: 'builder@smartpc.edu', role: 'User', registered: 'Sep 01, 2026', buildsCount: 7, status: 'Active', initials: 'MB' },
+  { id: 'USR-105', name: 'Build Wise', username: 'buildwise', email: 'build@wise.com', role: 'User', registered: 'Oct 05, 2026', buildsCount: 3, status: 'Active', initials: 'BW' },
+  { id: 'USR-106', name: 'Alex Morgan', username: 'alex_m', email: 'alex.morgan@buildwise.io', role: 'User', registered: 'Sep 12, 2026', buildsCount: 4, status: 'Active', initials: 'AM' },
+  { id: 'USR-107', name: 'Rohan Sharma', username: 'rohan_s', email: 'rohan.sharma@gmail.com', role: 'User', registered: 'Sep 15, 2026', buildsCount: 3, status: 'Active', initials: 'RS' },
+  { id: 'USR-108', name: 'Priya Patel', username: 'priya_p', email: 'priya.patel@techadvisor.in', role: 'User', registered: 'Sep 18, 2026', buildsCount: 5, status: 'Active', initials: 'PP' },
+  { id: 'USR-109', name: 'Meera Joshi', username: 'meera_j', email: 'meera.joshi@designhub.in', role: 'User', registered: 'Sep 21, 2026', buildsCount: 1, status: 'Blocked', initials: 'MJ' },
+  { id: 'USR-110', name: 'SI Admin', username: 'si_admin', email: 'admin@buildwise.internal', role: 'Admin', registered: 'Aug 30, 2026', buildsCount: 6, status: 'Active', initials: 'SA' },
+  { id: 'USR-111', name: 'Demo User', username: 'demouser', email: 'user@example.com', role: 'User', registered: 'Oct 15, 2026', buildsCount: 2, status: 'Active', initials: 'DU' },
+  { id: 'USR-112', name: 'Vikram Shah', username: 'vikram_s', email: 'vikram.shah@technopc.in', role: 'User', registered: 'Oct 18, 2026', buildsCount: 3, status: 'Active', initials: 'VS' },
+  { id: 'USR-113', name: 'Sneha Kulkarni', username: 'sneha_k', email: 'sneha.k@gamestation.in', role: 'User', registered: 'Oct 20, 2026', buildsCount: 2, status: 'Active', initials: 'SK' }
+];
+
+let users = [];
+
+function loadUsers() {
+  const seedKeys = new Set(INITIAL_USERS.map(u => (u.email || u.username).toLowerCase()));
+  const seedUsernameKeys = new Set(INITIAL_USERS.map(u => (u.username || '').toLowerCase()).filter(Boolean));
+
+  function isSeed(u) {
+    const e = (u.email || '').toLowerCase();
+    const un = (u.username || '').toLowerCase();
+    return (e && seedKeys.has(e)) || (un && seedUsernameKeys.has(un));
+  }
+
+  let loaded = [];
+  const saved = localStorage.getItem('buildwise_users');
+  if (saved) {
+    try {
+      const parsed = JSON.parse(saved);
+      if (Array.isArray(parsed) && parsed.length > 0) {
+        loaded = parsed;
+      }
+    } catch(e) { loaded = []; }
+  }
+
+  const customMap = new Map();
+  const seedMap = new Map();
+  INITIAL_USERS.forEach(u => seedMap.set((u.email || u.username).toLowerCase(), { ...u }));
+
+  loaded.forEach(u => {
+    const k = (u.email || u.username || u.id || '').toLowerCase();
+    if (!k) return;
+    if (isSeed(u)) {
+      if (seedMap.has(k)) {
+        seedMap.set(k, { ...seedMap.get(k), ...u });
+      }
+    } else {
+      customMap.set(k, { ...u, isNew: u.isNew !== undefined ? u.isNew : true });
+    }
+  });
+
+  // Merge smartpc_registered_users
+  try {
+    const regList = JSON.parse(localStorage.getItem('smartpc_registered_users') || '[]');
+    if (Array.isArray(regList)) {
+      regList.forEach(u => {
+        const key = (u.email || u.username || String(u.id) || '').toLowerCase();
+        if (!key || isSeed(u)) return;
+        const existing = customMap.get(key) || {};
+        customMap.set(key, {
+          id: u.id ? (String(u.id).startsWith('USR-') ? u.id : ('USR-' + String(u.id).slice(-4))) : ('USR-' + Date.now().toString().slice(-4)),
+          name: u.name || existing.name || 'Registered User',
+          username: u.username || (u.email ? u.email.split('@')[0] : 'user'),
+          email: u.email || existing.email || '',
+          role: (u.role === 'admin' || u.is_staff || u.is_superuser) ? 'Admin' : (existing.role || 'User'),
+          registered: u.registered || existing.registered || 'Recent',
+          buildsCount: u.buildsCount || existing.buildsCount || 0,
+          status: u.status || existing.status || 'Active',
+          password: u.password || existing.password || 'password123',
+          initials: (u.name || existing.name || 'RU').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase(),
+          isNew: true
+        });
+      });
+    }
+  } catch(e) {}
+
+  users = [...Array.from(customMap.values()), ...Array.from(seedMap.values())];
+  saveUsers();
+}
+
+function saveUsers() {
+  localStorage.setItem('buildwise_users', JSON.stringify(users));
+}
+
+function updateKPIs() {
+  const total = users.length;
+  const active = users.filter(u => u.status === 'Active').length;
+  const admins = users.filter(u => u.role === 'Admin').length;
+  const blocked = users.filter(u => u.status === 'Blocked').length;
+
+  document.getElementById('kpi-total').textContent = total;
+  document.getElementById('kpi-active').textContent = active;
+  document.getElementById('kpi-admins').textContent = admins;
+  document.getElementById('kpi-blocked').textContent = blocked;
+}
+
+function showToast(msg, isSuccess = true) {
+  const t = document.getElementById('toast');
+  t.textContent = msg;
+  t.style.background = isSuccess ? '#0B7A4B' : '#DC2626';
+  t.style.display = 'block';
+  t.style.opacity = '1';
+  clearTimeout(window.__toastTimeout);
+  window.__toastTimeout = setTimeout(() => {
+    t.style.opacity = '0';
+    setTimeout(() => { t.style.display = 'none'; }, 200);
+  }, 2800);
+}
+
+function renderTable() {
+  updateKPIs();
+  const tbody = document.getElementById('users-tbody');
+  const q = document.getElementById('q').value.trim().toLowerCase();
+  const roleFilter = document.getElementById('role').value.trim().toLowerCase();
+  const statusFilter = document.getElementById('status').value.trim().toLowerCase();
+
+  const filtered = users.filter(u => {
+    const text = `${u.name || ''} ${u.username || ''} ${u.email || ''}`.toLowerCase();
+    const matchQ = !q || text.includes(q);
+    const matchRole = !roleFilter || (u.role && u.role.toLowerCase() === roleFilter);
+    const matchStatus = !statusFilter || (u.status && u.status.toLowerCase() === statusFilter);
+    return matchQ && matchRole && matchStatus;
+  });
+
+  if (filtered.length === 0) {
+    tbody.innerHTML = `
+      <div style="padding:2.5rem;text-align:center;color:#64748B;border-top:1px solid #E3F0E8">
+        <div style="font-size:1.8rem;margin-bottom:6px">🔍</div>
+        <div style="font-weight:700;color:#10291D;font-size:15px">No users match your search</div>
+        <p style="font-size:13px;margin-top:4px">Try altering your search term or filter selection.</p>
+      </div>
+    `;
+    return;
+  }
+
+  tbody.innerHTML = filtered.map(u => {
+    const isBlocked = (u.status === 'Blocked');
+    const isAdmin = (u.role === 'Admin');
+    const initials = u.initials || (u.name || 'U').split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase();
+
+    return `
+      <div class="tr" data-user-id="${u.id}">
+        <span style="display:flex;align-items:center;gap:10px">
+          <b style="width:34px;height:34px;border-radius:50%;background:#D8F3E4;color:#085E3A;display:flex;align-items:center;justify-content:center;font-size:12px;flex-shrink:0">${initials}</b>
+          <b style="color:#10291D;display:inline-flex;align-items:center;">${u.name}${u.isNew ? '<span style="display:inline-block;margin-left:6px;font-size:10px;font-weight:700;padding:2px 7px;border-radius:6px;background:rgba(16,185,129,0.15);color:#0B7A4B;border:1px solid rgba(16,185,129,0.3);">NEW</span>' : ''}</b>
+        </span>
+        <span style="color:#3D5A4C;font-family:monospace;font-size:13px">${u.username || (u.email ? u.email.split('@')[0] : 'user')}</span>
+        <span class="p ${isAdmin ? 'p-role-admin' : 'p-role'}">${u.role}</span>
+        <span style="font-size:12px;color:#3D5A4C">${u.registered || 'Recent'}</span>
+        <b>${u.buildsCount || 0}</b>
+        <span class="p ${isBlocked ? 'pf' : 'pg'}">${isBlocked ? '⛔ Blocked' : '● Active'}</span>
+        <span style="display:flex;gap:6px">
+          <button class="b2" onclick="toggleStatus('${u.id}')">${isBlocked ? 'Unblock' : 'Block'}</button>
+          <button class="b2" onclick="resetPassword('${u.id}')">Reset password</button>
+          <button class="b-del" onclick="deleteUser('${u.id}')" title="Delete account">✕</button>
+        </span>
+      </div>
+    `;
+  }).join('');
+}
+
+// User Actions
+function toggleStatus(id) {
+  const u = users.find(x => x.id === id);
+  if (!u) return;
+  const action = u.status === 'Active' ? 'Block' : 'Unblock';
+  if (!confirm(`Are you sure you want to ${action.toLowerCase()} user "${u.name}"?`)) return;
+
+  u.status = (u.status === 'Active') ? 'Blocked' : 'Active';
+  saveUsers();
+  renderTable();
+  showToast(`User "${u.name}" status updated to ${u.status}!`, u.status === 'Active');
+}
+
+function resetPassword(id) {
+  const u = users.find(x => x.id === id);
+  if (!u) return;
+  if (!confirm(`Reset password for user "${u.name}"?`)) return;
+
+  const tempPass = `BW-Pass#${Math.floor(1000 + Math.random() * 9000)}`;
+  alert(`Temporary password generated for ${u.name}:\n\n${tempPass}\n\nPlease share this securely with the user.`);
+  showToast(`Temporary password generated for ${u.name}!`, true);
+}
+
+function deleteUser(id) {
+  const u = users.find(x => x.id === id);
+  if (!u) return;
+  if (!confirm(`Are you sure you want to permanently delete user "${u.name}"?`)) return;
+
+  users = users.filter(x => x.id !== id);
+  saveUsers();
+  renderTable();
+  showToast(`User "${u.name}" has been removed.`, true);
+}
+
+// Export CSV
+function exportCSV() {
+  let csv = 'User,Username,Role,Registered,Builds,Status\n';
+  users.forEach(u => {
+    const name = (u.name || '').replace(/"/g, '""');
+    const uname = (u.username || '').replace(/"/g, '""');
+    const role = u.role || 'User';
+    const reg = u.registered || 'Recent';
+    const builds = u.buildsCount || 0;
+    const status = u.status || 'Active';
+    csv += `"${name}","${uname}","${role}","${reg}","${builds}","${status}"\n`;
+  });
+
+  const blob = new Blob([csv], { type: 'text/csv;charset=utf-8;' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = `buildwise_users_export_${Date.now()}.csv`;
+  document.body.appendChild(a);
+  a.click();
+  document.body.removeChild(a);
+  showToast('Exported users catalog to CSV!', true);
+}
+
+// Add User Modal
+function openAddUserModal() {
+  document.getElementById('form-new-user').reset();
+  document.getElementById('modal-add-user').classList.add('active');
+}
+
+function closeAddUserModal() {
+  document.getElementById('modal-add-user').classList.remove('active');
+}
+
+function saveNewUser(e) {
+  e.preventDefault();
+  const name = document.getElementById('inp-name').value.trim();
+  const email = document.getElementById('inp-email').value.trim();
+  const role = document.getElementById('inp-role').value;
+  const status = document.getElementById('inp-status').value;
+  const username = email.split('@')[0].toLowerCase().replace(/[^a-z0-9_]/g, '');
+
+  const newUser = {
+    id: `USR-${Date.now().toString().slice(-4)}`,
+    name,
+    username,
+    email,
+    role,
+    status,
+    registered: new Date().toLocaleDateString('en-US', { month: 'short', day: 'numeric', year: 'numeric' }),
+    buildsCount: 0,
+    initials: name.split(' ').map(n => n[0]).join('').slice(0, 2).toUpperCase()
+  };
+
+  users.unshift(newUser);
+  saveUsers();
+  renderTable();
+  closeAddUserModal();
+  showToast(`User "${name}" created successfully!`, true);
+}
+
+// Event Listeners
+document.getElementById('q').addEventListener('input', renderTable);
+document.getElementById('role').addEventListener('change', renderTable);
+document.getElementById('status').addEventListener('change', renderTable);
+
+// Initialize on Load
+loadUsers();
+renderTable();
+</script>
+</body>
+</html>

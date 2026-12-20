@@ -1,0 +1,368 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>BuildWise - Home</title>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+body{margin:0}
+.hm{min-height:1180px;background:#F3FAF6;font-family:Inter,sans-serif;color:#10291D;font-size:14px}
+.hd{background:#fff;border-bottom:1px solid #D6EADF;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:12px 32px;position:relative}
+.nv{background:#fff;border-bottom:1px solid #D6EADF;display:flex;gap:4px;justify-content:center;flex-wrap:wrap;padding:8px 32px}.nv a{padding:9px 13px;border-radius:10px;color:#3D5A4C;font-weight:500;text-decoration:none;transition:background 0.15s,color 0.15s}.nv a:hover{background:#E8F8F0;color:#0B7A4B}.nv .on{background:#0B7A4B;color:#fff}.nv .on:hover{background:#085E3A;color:#fff}
+.mn{max-width:1200px;margin:0 auto;padding:28px 32px;display:flex;flex-direction:column;gap:22px}
+.cd{background:#fff;border:1px solid #D6EADF;border-radius:16px;padding:22px;box-shadow:0 2px 8px rgba(16,41,29,0.03)}
+.h{margin:0;font:800 18px 'Plus Jakarta Sans',sans-serif}.s{font-size:13px;color:#3D5A4C}
+.bt{height:46px;border:0;border-radius:12px;background:#0B7A4B;color:#fff;font:600 14px Inter,sans-serif;padding:0 22px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:background 0.15s,transform 0.15s}.bt:hover{background:#085E3A;transform:translateY(-1px)}
+.b2{height:46px;border:1px solid #0B7A4B;border-radius:12px;background:#fff;color:#0B7A4B;font:600 14px Inter,sans-serif;padding:0 20px;display:inline-flex;align-items:center;justify-content:center;text-decoration:none;cursor:pointer;transition:background 0.15s,border-color 0.15s}.b2:hover{background:#E8F8F0}
+.pl{border:1px solid #D6EADF;border-radius:99px;padding:8px 14px;font-size:13px;color:#3D5A4C;display:inline-flex;align-items:center;gap:4px}
+.ic{width:40px;height:40px;border-radius:10px;background:#D8F3E4;color:#0B7A4B;display:flex;align-items:center;justify-content:center}
+.gr{display:grid;gap:18px}.k{font:800 26px 'Plus Jakarta Sans',sans-serif;margin-top:6px}.l{font:600 11px Inter,sans-serif;letter-spacing:.06em;color:#3D5A4C}
+.ph{background:#E2E6E5;border:1px solid #C6E6D4;border-radius:16px;display:flex;align-items:center;justify-content:center;color:#0B5A38;font-weight:600;overflow:hidden;position:relative;padding:8px}
+.ph img{width:100%;height:100%;object-fit:contain;object-position:center;border-radius:10px}
+.in{height:44px;box-sizing:border-box;border:1px solid #D6EADF;border-radius:12px;padding:0 16px;width:100%;background:#F3FAF6;font:400 14px Inter,sans-serif;outline:none;transition:border-color 0.15s,background 0.15s}.in:focus{background:#fff;border-color:#0B7A4B}
+.dd{position:absolute;right:32px;top:62px;width:230px;background:#fff;border:1px solid #D6EADF;border-radius:14px;box-shadow:0 12px 28px rgba(16,41,29,.14);padding:8px;z-index:50;display:none}.dd.open{display:block}.dd a{display:block;padding:10px 12px;border-radius:8px;color:#10291D;text-decoration:none;font-weight:500;transition:background 0.15s}.dd a:hover{background:#F3FAF6;color:#0B7A4B}
+.sw{display:flex;align-items:center;justify-content:flex-end;gap:6px;background:#E8F8F0;border:1px solid #C6EED8;border-radius:30px;padding:4px 6px;width:fit-content;margin-left:auto}
+.sw-btn{border:none;background:transparent;padding:5px 12px;border-radius:20px;font:700 12px Inter,sans-serif;color:#3D5A4C;cursor:pointer;display:flex;align-items:center;gap:5px;transition:all 0.15s}
+.sw-btn.active{background:#0B7A4B;color:#fff;box-shadow:0 2px 6px rgba(11,122,75,.25)}
+.sw-dot{width:6px;height:6px;border-radius:50%;background:currentColor}
+@media(max-width:900px){.gr{grid-template-columns:1fr !important}.hd{flex-wrap:wrap}.dd{right:16px}}
+button{cursor:pointer}a:hover{color:#0B7A4B}
+</style>
+</head>
+<body>
+<div class="hm">
+
+<!-- Header Section (Matching Image 1 & Image 2) -->
+<header class="hd">
+  <div style="display:flex;align-items:center;gap:12px">
+    <div style="width:40px;height:40px;border-radius:12px;background:#0B7A4B;display:flex;align-items:center;justify-content:center;color:#fff;font:800 18px 'Plus Jakarta Sans',sans-serif">BW</div>
+    <div style="font:800 20px 'Plus Jakarta Sans',sans-serif">BuildWise<div style="font:500 12px Inter,sans-serif;color:#3D5A4C">PC Build Advisor</div></div>
+  </div>
+
+  <div style="flex:1;max-width:460px">
+    <input class="in" id="top-search" placeholder="Search components, guides, benchmarks…" aria-label="Search" onkeydown="if(event.key==='Enter')location.href='dashboard.html?search='+encodeURIComponent(this.value)">
+  </div>
+
+  <div style="display:flex;align-items:center;gap:12px">
+    <span class="pl">Parts: <b id="parts-pill-count">8 / 8</b></span>
+    <button class="bt" style="height:40px" onclick="location.href='dashboard.html?page=custom-build'">+ Add Parts</button>
+    <button class="pl" style="background:#fff;cursor:pointer;padding:8px 10px" aria-label="Notifications" onclick="alert('🔔 Notifications: All 8 parts verified 100% compatible!')">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="#0B7A4B" stroke-width="2" aria-hidden="true"><path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9M10 21h4"/></svg>
+    </button>
+    <button id="home-avatar-btn" aria-label="Account menu" aria-expanded="false" onclick="toggleMenu(this)" style="width:42px;height:42px;border-radius:50%;border:0;background:#D8F3E4;color:#085E3A;display:flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif;cursor:pointer">R</button>
+  </div>
+
+  <!-- User Account Dropdown Menu (Exact match to Image 2) -->
+  <div class="dd" id="menu">
+    <div style="padding:10px 12px">
+      <b id="home-user-name">Builder</b>
+      <div class="s" id="home-user-email">@builder</div>
+    </div>
+    <a href="dashboard.html?open=profile">My Profile</a>
+    <a href="dashboard.html?page=dashboard">Saved Builds</a>
+    <a href="admin.html" style="background:#F0FDF4;color:#0B7A4B;font-weight:600">Admin Control Panel</a>
+    <a href="javascript:void(0)" onclick="handleLogout()" style="color:#9B1C1C;border-top:1px solid #E3F0E8;border-radius:0;margin-top:4px">Logout</a>
+  </div>
+</header>
+
+<!-- Horizontal Navigation Tabs (Exact match to Image 1 & Image 2) -->
+<nav class="nv">
+  <a href="javascript:void(0)" class="on" onclick="location.reload()">Overview</a>
+  <a href="dashboard.html?page=dashboard">Dashboard</a>
+  <a href="dashboard.html?page=custom-build">Parts</a>
+  <a href="dashboard.html?page=virtual-assembly">Virtual Assembly</a>
+  <a href="dashboard.html?page=power-calc">Power Calculator</a>
+  <a href="dashboard.html?page=compare-build">Compare Build</a>
+  <a href="dashboard.html?page=compatibility-check">Compatibility Check</a>
+  <a href="dashboard.html?page=total-estimate">Total Estimate</a>
+  <a href="dashboard.html?page=generate-report">Generate Report</a>
+</nav>
+
+<!-- Main Page Content -->
+<main class="mn">
+
+  <!-- Interactive State Switcher Pill: Toggle between Image 1 (Empty State) & Image 2 (Active Build) -->
+  <div class="sw">
+    <span style="font:700 11px Inter,sans-serif;color:#0B7A4B;text-transform:uppercase;letter-spacing:.04em;margin-right:2px">View Mode:</span>
+    <button type="button" class="sw-btn active" id="btn-sw-active" onclick="setOverviewMode('active')">
+      <span class="sw-dot"></span> Active Build (Image 2)
+    </button>
+    <button type="button" class="sw-btn" id="btn-sw-empty" onclick="setOverviewMode('empty')">
+      <span class="sw-dot"></span> Empty State (Image 1)
+    </button>
+  </div>
+
+  <!-- =======================================================================
+       IMAGE 2: ACTIVE STATE VIEW (Exact match to user code & screenshot 2)
+       ======================================================================= -->
+  <div id="view-active-state" style="display:flex;flex-direction:column;gap:22px">
+
+    <!-- Active Hero Card -->
+    <section class="cd" style="padding:36px;display:flex;gap:32px;align-items:center;flex-wrap:wrap;justify-content:space-between">
+      <div style="max-width:480px">
+        <div class="active-welcome-pill" style="font-weight:600;color:#0B7A4B">Welcome back, Builder</div>
+        <h1 style="margin:8px 0 10px;font:800 34px/1.2 'Plus Jakarta Sans',sans-serif">Your Ryzen 5 Gaming PC is ready for assembly</h1>
+        <p class="s" style="font-size:15px;line-height:1.6;margin:0 0 22px">All 8 parts are compatible. Review your report or start the 3D assembly guide.</p>
+        <div style="display:flex;gap:12px">
+          <button class="bt" onclick="location.href='dashboard.html?page=custom-build'">Continue My Build →</button>
+          <button class="b2" onclick="setOverviewMode('empty')">Start New Build</button>
+        </div>
+      </div>
+      <div class="ph" style="flex:1;min-width:300px;max-width:520px;height:300px">
+        <img src="assets/buildwise_overview_pc.jpg?v=20261220_full" alt="Ryzen 5 Gaming PC" onerror="this.style.display='none'">
+      </div>
+    </section>
+
+    <!-- Current Build Summary -->
+    <section class="cd">
+      <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap">
+        <h2 class="h">Current build summary</h2>
+        <div style="display:flex;gap:10px">
+          <button class="b2" style="height:38px" onclick="location.href='dashboard.html?page=generate-report'">View Report</button>
+          <button class="bt" style="height:38px" onclick="location.href='dashboard.html?page=virtual-assembly'">Open Virtual Assembly</button>
+        </div>
+      </div>
+      <div class="gr" style="grid-template-columns:repeat(4,1fr);margin-top:16px">
+        <div>
+          <div class="l">PARTS SELECTED</div>
+          <div class="k">8 / 8</div>
+          <div class="s">All categories filled</div>
+        </div>
+        <div>
+          <div class="l">TOTAL COST</div>
+          <div class="k">₹69,292</div>
+          <div class="s">Indian Rupee (₹)</div>
+        </div>
+        <div>
+          <div class="l">POWER DRAW</div>
+          <div class="k">349 W</div>
+          <div class="s">Recommended PSU 450 W</div>
+        </div>
+        <div>
+          <div class="l">COMPATIBILITY</div>
+          <div class="k" style="color:#0B7A4B">100%</div>
+          <div class="s" style="color:#0B7A4B;font-weight:600">✓ Verified</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Recent Saved Builds -->
+    <section>
+      <div style="display:flex;justify-content:space-between;margin-bottom:12px">
+        <h2 class="h">Recent saved builds</h2>
+        <a href="dashboard.html?page=dashboard" style="color:#0B7A4B;font-weight:600;text-decoration:none">View all →</a>
+      </div>
+      <div class="gr" style="grid-template-columns:repeat(3,1fr)">
+        <div class="cd">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <b>Ryzen 5 Gaming PC</b>
+            <span style="background:#D8F3E4;color:#085E3A;border-radius:99px;padding:3px 10px;font:600 12px Inter,sans-serif">Current</span>
+          </div>
+          <div class="k" style="font-size:22px">₹69,292</div>
+          <div class="s">8 parts · Saved today</div>
+          <button class="b2" style="height:38px;margin-top:14px" onclick="location.href='dashboard.html?page=custom-build'">Open</button>
+        </div>
+
+        <div class="cd">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <b>Budget Office Build</b>
+          </div>
+          <div class="k" style="font-size:22px">₹32,500</div>
+          <div class="s">7 parts · Saved Oct 20, 2026</div>
+          <button class="b2" style="height:38px;margin-top:14px" onclick="location.href='dashboard.html?page=custom-build'">Open</button>
+        </div>
+
+        <div class="cd">
+          <div style="display:flex;justify-content:space-between;align-items:start">
+            <b>Diploma Project Reference PC</b>
+          </div>
+          <div class="k" style="font-size:22px">₹65,000</div>
+          <div class="s">8 parts · Saved Oct 12, 2026</div>
+          <button class="b2" style="height:38px;margin-top:14px" onclick="location.href='dashboard.html?page=custom-build'">Open</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 4 Shortcut Nav Cards -->
+    <section class="gr" style="grid-template-columns:repeat(4,1fr)">
+      <div class="cd" style="display:flex;gap:12px;align-items:center;padding:16px;cursor:pointer" onclick="location.href='dashboard.html?page=compatibility-check'">
+        <div class="ic" style="width:34px;height:34px;flex:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/><polyline points="9 12 11 14 15 10"/></svg>
+        </div>
+        <div>
+          <b>Compatibility Check</b>
+          <div class="s">Make sure it works together</div>
+        </div>
+      </div>
+
+      <div class="cd" style="display:flex;gap:12px;align-items:center;padding:16px;cursor:pointer" onclick="location.href='dashboard.html?page=power-calc'">
+        <div class="ic" style="width:34px;height:34px;flex:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="13 2 3 14 12 14 11 22 21 10 12 10 13 2"/></svg>
+        </div>
+        <div>
+          <b>Power Calculator</b>
+          <div class="s">Right PSU recommendation</div>
+        </div>
+      </div>
+
+      <div class="cd" style="display:flex;gap:12px;align-items:center;padding:16px;cursor:pointer" onclick="location.href='dashboard.html?page=compare-build'">
+        <div class="ic" style="width:34px;height:34px;flex:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><rect x="3" y="3" width="7" height="18" rx="1"/><rect x="14" y="3" width="7" height="18" rx="1"/></svg>
+        </div>
+        <div>
+          <b>Compare Build</b>
+          <div class="s">Compare two builds</div>
+        </div>
+      </div>
+
+      <div class="cd" style="display:flex;gap:12px;align-items:center;padding:16px;cursor:pointer" onclick="location.href='dashboard.html?page=virtual-assembly'">
+        <div class="ic" style="width:34px;height:34px;flex:none">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><polygon points="12 2 2 7 12 12 22 7 12 2"/><polyline points="2 17 12 22 22 17"/><polyline points="2 12 12 17 22 12"/></svg>
+        </div>
+        <div>
+          <b>Virtual Assembly</b>
+          <div class="s">3D assembly guide</div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+
+  <!-- =======================================================================
+       IMAGE 1: EMPTY STATE VIEW (Exact match to screenshot 1)
+       ======================================================================= -->
+  <div id="view-empty-state" style="display:none;flex-direction:column;gap:22px">
+
+    <!-- Empty State Hero Card -->
+    <section class="cd" style="padding:48px 32px;text-align:center">
+      <div class="empty-welcome-pill" style="font-weight:600;color:#0B7A4B;margin-bottom:8px">Welcome, Builder</div>
+      <h1 style="margin:0 0 10px;font:800 36px 'Plus Jakarta Sans',sans-serif">Start your first PC build</h1>
+      <p class="s" style="font-size:15px;margin:0 0 24px">You have no saved builds yet. It takes three simple steps.</p>
+      <button class="bt" onclick="location.href='dashboard.html?page=custom-build'">Start Building My PC →</button>
+    </section>
+
+    <!-- 3 Simple Steps Cards -->
+    <div class="gr" style="grid-template-columns:repeat(3,1fr)">
+      <div class="cd">
+        <div style="width:36px;height:36px;border-radius:10px;background:#D8F3E4;color:#0B7A4B;display:flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif;margin-bottom:14px">1</div>
+        <div style="font:800 17px 'Plus Jakarta Sans',sans-serif;margin-bottom:6px">Set budget and purpose</div>
+        <div class="s">Gaming, office, AI or editing</div>
+      </div>
+
+      <div class="cd">
+        <div style="width:36px;height:36px;border-radius:10px;background:#D8F3E4;color:#0B7A4B;display:flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif;margin-bottom:14px">2</div>
+        <div style="font:800 17px 'Plus Jakarta Sans',sans-serif;margin-bottom:6px">Pick your parts</div>
+        <div class="s">8 categories, one by one</div>
+      </div>
+
+      <div class="cd">
+        <div style="width:36px;height:36px;border-radius:10px;background:#D8F3E4;color:#0B7A4B;display:flex;align-items:center;justify-content:center;font:800 16px 'Plus Jakarta Sans',sans-serif;margin-bottom:14px">3</div>
+        <div style="font:800 17px 'Plus Jakarta Sans',sans-serif;margin-bottom:6px">Check and assemble</div>
+        <div class="s">Compatibility, power and 3D guide</div>
+      </div>
+    </div>
+
+    <!-- Ready to build your PC? Banner -->
+    <div class="cd" style="background:#0B7A4B;color:#fff;display:flex;align-items:center;justify-content:space-between;gap:20px;padding:24px 32px">
+      <div>
+        <div style="font:800 19px 'Plus Jakarta Sans',sans-serif;margin-bottom:4px">Ready to build your PC?</div>
+        <div style="font-size:14px;color:rgba(255,255,255,0.9)">Get personalised recommendations based on your budget and intended use.</div>
+      </div>
+      <button class="b2" style="background:#fff;color:#0B7A4B;border:0;font-weight:700;white-space:nowrap" onclick="location.href='dashboard.html?page=custom-build'">Get Started</button>
+    </div>
+
+  </div>
+
+</main>
+</div>
+
+<script>
+// Avatar button opens/closes the profile menu
+function toggleMenu(btn){
+  var m = document.getElementById('menu');
+  var open = m.classList.toggle('open');
+  if(btn) btn.setAttribute('aria-expanded', open);
+}
+
+// Close the menu when clicking outside
+document.addEventListener('click', function(e){
+  if(!e.target.closest('#menu') && !e.target.closest('[aria-label="Account menu"]')) {
+    document.getElementById('menu').classList.remove('open');
+  }
+});
+
+// Switch between Active Build State (Image 2) & Empty State (Image 1)
+function setOverviewMode(mode) {
+  var vActive = document.getElementById('view-active-state');
+  var vEmpty = document.getElementById('view-empty-state');
+  var bActive = document.getElementById('btn-sw-active');
+  var bEmpty = document.getElementById('btn-sw-empty');
+  var pill = document.getElementById('parts-pill-count');
+
+  if(mode === 'empty') {
+    vActive.style.display = 'none';
+    vEmpty.style.display = 'flex';
+    bActive.classList.remove('active');
+    bEmpty.classList.add('active');
+    if(pill) pill.textContent = '0 / 8';
+    localStorage.setItem('buildwise_home_state', 'empty');
+  } else {
+    vActive.style.display = 'flex';
+    vEmpty.style.display = 'none';
+    bActive.classList.add('active');
+    bEmpty.classList.remove('active');
+    if(pill) pill.textContent = '8 / 8';
+    localStorage.setItem('buildwise_home_state', 'active');
+  }
+}
+
+function handleLogout() {
+  localStorage.removeItem('smartpc_token');
+  localStorage.removeItem('smartpc_user');
+  location.href = 'login.html';
+}
+
+// Initialize on page load
+document.addEventListener('DOMContentLoaded', function() {
+  var saved = localStorage.getItem('buildwise_home_state');
+  if(saved === 'empty') {
+    setOverviewMode('empty');
+  } else {
+    setOverviewMode('active');
+  }
+});
+</script>
+  <script>
+    window.syncHomeUserState = function() {
+      try {
+        const userStr = localStorage.getItem('smartpc_user');
+        const token = localStorage.getItem('smartpc_token');
+        if (userStr && token) {
+          const user = JSON.parse(userStr);
+          const name = user.name || (user.email ? user.email.split('@')[0] : 'Builder');
+          const firstName = name.trim().split(' ')[0] || name;
+          const initials = name.split(' ').map(n => n[0]).join('').substring(0, 2).toUpperCase() || 'U';
+
+          document.querySelectorAll('.active-welcome-pill').forEach(el => {
+            el.textContent = `Welcome back, ${firstName}`;
+          });
+          document.querySelectorAll('.empty-welcome-pill').forEach(el => {
+            el.textContent = `Welcome, ${firstName}`;
+          });
+          const nameEl = document.getElementById('home-user-name');
+          const emailEl = document.getElementById('home-user-email');
+          const avatarBtn = document.getElementById('home-avatar-btn');
+          if (nameEl) nameEl.textContent = name;
+          if (emailEl) emailEl.textContent = user.email || (user.username ? `@${user.username}` : '@user');
+          if (avatarBtn) avatarBtn.textContent = initials;
+        }
+      } catch (e) {
+        console.warn('Could not sync home user state:', e);
+      }
+    };
+    document.addEventListener('DOMContentLoaded', window.syncHomeUserState);
+  </script>
+</body>
+</html>
